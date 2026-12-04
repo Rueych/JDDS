@@ -1,0 +1,1518 @@
+/* A Tribuna do SENAI — estilo do site.
+   Paleta: preto #272727, vermelho #bb3033, papel #ebebeb. Layout de jornal clássico.
+
+   Índice: 1 Base · 2 Cabeçalho e menu · 3 Capa · 4 Comunicados · 5 Mural e matérias
+           6 Formulários · 7 Editor de foto · 8 Páginas internas · 9 Responsivo */
+
+@import url("https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;0,900;1,400;1,700&family=PT+Serif:ital,wght@0,700;1,700&display=swap");
+
+:root {
+    --black: #272727;
+    --red: #bb3033;
+    --white: #ebebeb;
+    --paper-light: #f4f4f2;
+    --mainFont: "Merriweather", Georgia, "Times New Roman", serif;
+    --subFont: "PT Serif", Georgia, "Times New Roman", serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    background-color: #d6d6d6;
+    color: var(--black);
+    padding: 20px;
+}
+
+[hidden] { display: none !important; }
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 2px;
+}
+
+/* ========== 1. BASE ========== */
+/* Folha do jornal */
+.folha-jornal {
+    box-shadow: 2px 2px 29px 3px rgba(0, 0, 0, 0.22);
+    max-width: 1460px;
+    width: 96%;
+    padding: 34px 42px;
+    margin: 0 auto;
+    color: var(--black);
+    background-color: var(--white);
+    border: 1px solid #c2c2c2;
+}
+
+/* ---------- LINHAS TRIPLAS (.lines do Daily Bugle) ---------- */
+.lines {
+    position: relative;
+    width: 100%;
+    height: 1px;
+    background: var(--black);
+    margin: 32px 0;
+}
+
+.lines::before,
+.lines::after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 1px;
+    background: var(--black);
+    left: 0;
+}
+
+.lines::before {
+    top: 0.22rem;
+}
+
+.lines::after {
+    top: 0.44rem;
+}
+
+/* ---------- RECUO DE PARÁGRAFO ---------- */
+.indent {
+    margin-left: 20px;
+    font-weight: bold;
+}
+
+.paragrafo-jornal {
+    text-indent: 22px;
+}
+
+.paragrafo-jornal::first-letter {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.capitular-jornal::first-letter {
+    float: left;
+    font-family: var(--subFont);
+    font-size: 2.75rem;
+    line-height: 0.85;
+    padding: 3px 8px 0 0;
+    font-weight: bold;
+    color: var(--red);
+}
+
+/* ---------- IMAGENS DE JORNAL (.news-img do Daily Bugle) ---------- */
+.news-img {
+    filter: grayscale(0.85);
+    border: 2px solid var(--black);
+    border-radius: 1.5px;
+    background-color: var(--black);
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    overflow: hidden;
+    position: relative;
+    transition: background-position 0.08s linear;
+}
+
+/* ---------- DATA E PREÇO (.intro do Daily Bugle) ---------- */
+.intro {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 20px;
+    text-transform: capitalize;
+    margin-bottom: 24px;
+    font-family: var(--mainFont);
+    font-size: 0.92rem;
+    border-bottom: 1.5px solid var(--black);
+    padding-bottom: 8px;
+}
+
+.intro .date {
+    font-weight: bold;
+}
+
+/* ========== 2. CABEÇALHO E MENU ========== */
+.header {
+    background: var(--red);
+    position: relative;
+    margin: 10px 0 8px 0;
+}
+
+.header::before,
+.header::after {
+    position: absolute;
+    content: "";
+    width: 100%;
+    height: 3px;
+    background: var(--black);
+    left: 0;
+}
+
+.header::before {
+    top: -8px;
+}
+
+.header::after {
+    bottom: -8px;
+}
+
+.header .title {
+    font-size: clamp(2.1rem, 5.6vw, 5.4rem);
+    text-transform: uppercase;
+    font-weight: bold;
+    font-style: italic;
+    color: var(--white);
+    font-family: var(--subFont);
+    text-shadow: 5px 5px 0px var(--black);
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    position: relative;
+    border-top: 3px solid var(--black);
+    border-bottom: 3px solid var(--black);
+    line-height: 1.12;
+    overflow: hidden;
+}
+
+.header .title .word {
+    flex: 1 1 42.5%;
+    padding: 8px 26px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+}
+
+.header .title .word.left {
+    justify-content: flex-end;
+}
+
+.header .title .word.right {
+    justify-content: flex-start;
+}
+
+.header .title .square {
+    flex: 0 0 clamp(105px, 13vw, 185px);
+    background: var(--black);
+    position: relative;
+    transform: skew(-0.06turn, 0deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-shadow: none;
+}
+
+.header .title .square::before {
+    position: absolute;
+    content: "";
+    width: 76%;
+    aspect-ratio: 1;
+    max-width: 124px;
+    border-radius: 50%;
+    background: var(--red);
+    border: 2px solid var(--white);
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.header .title .square img {
+    position: relative;
+    z-index: 2;
+    width: 64%;
+    max-width: 102px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    object-fit: contain;
+    background: #fff;
+    padding: 4px;
+    border: 2px solid var(--black);
+    transform: skew(0.06turn, 0deg);
+}
+
+.subtitulo-jornal {
+    text-align: center;
+    font-family: var(--subFont);
+    font-style: italic;
+    font-weight: bold;
+    font-size: clamp(0.92rem, 1.5vw, 1.18rem);
+    letter-spacing: 0.08em;
+    padding: 14px 0 4px 0;
+    color: var(--black);
+}
+
+/* ---------- NAVEGAÇÃO ---------- */
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    border-top: 2px solid var(--black);
+    border-bottom: 4px double var(--black);
+    margin: 14px 0 30px 0;
+    background-color: var(--paper-light);
+}
+
+nav a {
+    color: var(--black);
+    text-decoration: none;
+    font-family: var(--mainFont);
+    font-weight: bold;
+    font-size: 1.02rem;
+    padding: 13px 32px;
+    border-left: 1.5px solid var(--black);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+nav a:first-child {
+    border-left: none;
+}
+
+nav a:hover,
+nav a.ativo {
+    background-color: var(--black);
+    color: var(--white);
+}
+
+/* Títulos padrão */
+.headers {
+    font-family: var(--mainFont);
+    font-size: clamp(2.2rem, 4.2vw, 3.9rem);
+    font-weight: 900;
+    line-height: 1.05;
+}
+
+.sub-header {
+    font-family: var(--subFont);
+    font-style: italic;
+    font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+    margin: 16px 0 24px 0;
+    color: var(--black);
+}
+
+/* ========== 3. CAPA: MANCHETE E SUB-MANCHETE ========== */
+.headline {
+    margin-top: 10px;
+    display: grid;
+    grid-template-columns: 60% 1fr;
+    grid-gap: 30px;
+    align-items: stretch;
+}
+
+.headline .content ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-gap: 24px;
+    line-height: 1.32rem;
+    font-size: 1.06rem;
+    text-align: justify;
+}
+
+.headline .content ul li h5 {
+    font-family: var(--mainFont);
+    font-weight: 900;
+    display: block;
+    font-size: 1.22rem;
+    margin-bottom: 12px;
+    color: var(--red);
+}
+
+.headline .content ul li:nth-child(2) {
+    font-weight: bold;
+    padding: 0 16px;
+    border-left: 1.5px solid var(--black);
+    border-right: 1.5px solid var(--black);
+}
+
+.headline .headline-media {
+    display: flex;
+    flex-direction: column;
+}
+
+.headline .headline-media .news-img {
+    flex: 1 1 auto;
+    min-height: 310px;
+    background-image: url("grafico.jpeg");
+}
+
+.legenda {
+    font-family: var(--mainFont);
+    font-size: 0.8rem;
+    font-style: italic;
+    line-height: 1.35;
+    padding: 7px 10px;
+    border: 2px solid var(--black);
+    border-top: none;
+    background-color: var(--paper-light);
+    color: var(--black);
+}
+
+
+.sub-headline .head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 24px;
+}
+
+.sub-headline .head .left {
+    flex: 1 1 78%;
+}
+
+.sub-headline .head .left .sub-header {
+    text-transform: capitalize;
+    margin: 0 0 6px 0;
+    font-style: italic;
+    font-size: 1.22rem;
+    color: var(--red);
+    font-weight: bold;
+}
+
+.sub-headline .head .right {
+    flex: 1 1 20%;
+    font-family: var(--mainFont);
+    font-size: clamp(1.25rem, 2vw, 1.9rem);
+    font-weight: 900;
+    line-height: 1.15;
+    text-transform: uppercase;
+    border-left: 1.5px solid var(--black);
+    padding: 4px 0 16px 14px;
+}
+
+.sub-headline .content {
+    display: grid;
+    grid-template-columns: 22% 54% 1fr;
+    grid-gap: 28px;
+    line-height: 1.32rem;
+    font-size: 1.05rem;
+    text-align: justify;
+}
+
+.sub-headline .content ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.sub-headline .content .left li:nth-child(1) {
+    font-size: 1.18rem;
+    margin: 0 0 6px 0;
+    line-height: 1.48rem;
+    font-weight: bold;
+}
+
+.sub-headline .content .center-media {
+    display: flex;
+    flex-direction: column;
+}
+
+.sub-headline .content .center-media .news-img {
+    flex: 1 1 auto;
+    min-height: 340px;
+    background-image: url("homen.jpeg");
+    background-position: left center;
+}
+
+.sub-headline .content .right {
+    padding-left: 14px;
+    border-left: 1.5px solid var(--black);
+}
+
+.sub-headline .content .right li:nth-child(1) {
+    font-size: 1.18rem;
+    line-height: 1.48rem;
+}
+
+.sub-headline .content .right li:nth-child(2) {
+    font-family: var(--mainFont);
+    font-weight: 900;
+    text-transform: capitalize;
+    font-size: 0.92rem;
+    color: var(--red);
+    margin: 6px 0;
+    border-top: 1px solid var(--black);
+    border-bottom: 1px solid var(--black);
+    padding: 5px 0;
+}
+
+/* ========== 4. COMUNICADOS DA COORDENAÇÃO (alto da capa, bem visíveis) ========== */
+.quadro-comunicados {
+    margin: 0 0 30px;
+    border: 4px solid var(--red);
+    background: #fff;
+    box-shadow: 6px 6px 0 var(--black);
+}
+
+.quadro-comunicados > h2 {
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--subFont);
+    font-style: italic;
+    font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 10px 18px;
+    border-bottom: 3px solid var(--black);
+}
+
+#comunicados {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 16px;
+    padding: 18px;
+}
+
+#comunicados .aviso {
+    border-left: 6px solid var(--red);
+    background: var(--paper-light);
+    padding: 14px 16px;
+}
+
+#comunicados .aviso strong {
+    font-family: var(--mainFont);
+    font-size: 1.3rem;
+    line-height: 1.2;
+}
+
+#comunicados .aviso p {
+    font-size: 1.12rem;
+    line-height: 1.4;
+}
+
+/* Comunicado (compartilhado com o painel da coordenação) */
+.aviso {
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    background: var(--paper-light);
+    border-left: 5px solid var(--red);
+    display: grid;
+    gap: 6px;
+    justify-items: start;
+}
+
+#comunicados .aviso { margin-bottom: 0; }
+
+.aviso-data {
+    font-family: var(--mainFont);
+    font-size: 0.75rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--red);
+}
+
+
+/* ========== 5. MURAL E MATÉRIAS (2 colunas embaralhadas) ========== */
+.faixa-comunidade {
+    margin: 34px 0 26px 0;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    border-top: 3px solid var(--black);
+    border-bottom: 3px solid var(--black);
+    padding: 10px 0;
+}
+
+.faixa-comunidade h3 {
+    font-family: var(--subFont);
+    font-style: italic;
+    font-weight: bold;
+    font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+    text-transform: uppercase;
+    color: var(--red);
+}
+
+.acoes-edicao-extra {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.selo-contagem {
+    font-family: var(--mainFont);
+    font-size: 0.82rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    background: var(--black);
+    color: var(--white);
+    padding: 6px 12px;
+}
+
+/* Mural: duas colunas independentes. Cada matéria entra na coluna mais curta (ver preencherMosaico),
+   então textos curtos, longos, com ou sem foto se encaixam sem deixar buracos. */
+.mosaico {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px;
+    align-items: start;
+}
+
+.coluna-mosaico {
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    min-width: 0;
+}
+
+.coluna-mosaico + .coluna-mosaico {
+    border-left: 1.5px solid var(--black);
+    padding-left: 26px;
+}
+
+.celula-coluna {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    max-width: 100%;
+}
+
+/* Base de cada artigo embaralhado */
+.artigo-jornal {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    text-align: justify;
+    line-height: 1.38rem;
+    font-size: 1.04rem;
+    color: var(--black);
+    overflow-wrap: anywhere;
+}
+
+.artigo-jornal h2,
+.artigo-jornal p,
+.artigo-jornal .meta-autor,
+.artigo-jornal .citacao-destaque,
+.artigo-jornal .texto-subcolunas {
+    min-width: 0;
+    max-width: 100%;
+}
+
+.artigo-jornal.var-lateral .miolo-lateral-foto > * {
+    min-width: 0;
+}
+
+/* --- VARIANTE A: Clássico com Subcolunas Internas (Estilo Olivia Ng) --- */
+.artigo-jornal.var-subcolunas {
+    border-top: 4px double var(--black);
+    border-bottom: 2px solid var(--black);
+    padding: 14px 0;
+}
+
+.artigo-jornal.var-subcolunas .texto-subcolunas {
+    column-count: 2;
+    column-gap: 20px;
+    column-rule: 1px solid var(--black);
+}
+
+/* --- VARIANTE B: Tabloide com Cabeçalho Invertido --- */
+.artigo-jornal.var-tabloide {
+    background-color: var(--paper-light);
+    border: 2px solid var(--black);
+    box-shadow: 5px 5px 0 var(--black);
+    padding: 18px;
+}
+
+.artigo-jornal.var-tabloide .cabecalho-invertido {
+    background-color: var(--black);
+    color: var(--white);
+    padding: 10px 12px;
+    margin-bottom: 10px;
+}
+
+.artigo-jornal.var-tabloide .cabecalho-invertido h2 {
+    color: var(--white);
+    margin-bottom: 0;
+}
+
+/* --- VARIANTE C: Recorte Lateral / Mosaico Editorial --- */
+.artigo-jornal.var-lateral {
+    background-color: var(--paper-light);
+    border-top: 3px solid var(--red);
+    border-bottom: 2px solid var(--black);
+    border-left: 4px solid var(--black);
+    padding: 16px 18px;
+}
+
+.artigo-jornal.var-lateral .miolo-lateral-foto {
+    display: grid;
+    grid-template-columns: 44% 1fr;
+    gap: 16px;
+    align-items: start;
+}
+
+.artigo-jornal.var-lateral .miolo-lateral-foto .foto-projeto {
+    margin-bottom: 0;
+}
+
+.artigo-jornal.var-lateral .citacao-destaque {
+    font-family: var(--subFont);
+    font-style: italic;
+    font-weight: bold;
+    font-size: 1.08rem;
+    color: var(--black);
+    border-left: 3px solid var(--red);
+    padding-left: 12px;
+    margin-bottom: 10px;
+    text-align: left;
+}
+
+/* --- VARIANTE D: Edição Vermelha com Sombra Editorial --- */
+.artigo-jornal.var-vermelha {
+    background-color: var(--paper-light);
+    border: 2px solid var(--black);
+    box-shadow: 5px 5px 0 var(--red);
+    padding: 18px;
+}
+
+.artigo-jornal.var-vermelha h2 {
+    color: var(--red);
+    font-family: var(--subFont);
+    font-style: italic;
+}
+
+/* Cabeçalhos, tags e metadados dos artigos */
+.tag-categoria {
+    display: inline-block;
+    align-self: flex-start;
+    background-color: var(--black);
+    color: var(--white);
+    font-family: var(--mainFont);
+    font-weight: 900;
+    font-size: 0.72rem;
+    letter-spacing: 0.05em;
+    padding: 4px 10px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+}
+
+.tag-categoria.aluno {
+    background-color: var(--red);
+}
+
+.tag-categoria.funcionario {
+    background-color: #4a4a4a;
+    border: 1px solid var(--black);
+}
+
+.artigo-jornal h2 {
+    font-family: var(--mainFont);
+    font-weight: 900;
+    font-size: 1.52rem;
+    line-height: 1.15;
+    margin-bottom: 6px;
+    text-align: left;
+    color: var(--black);
+}
+
+.artigo-jornal .meta-autor {
+    font-family: var(--mainFont);
+    font-size: 0.82rem;
+    font-weight: bold;
+    color: var(--red);
+    border-top: 1px solid var(--black);
+    border-bottom: 1px solid var(--black);
+    padding: 5px 0;
+    margin: 8px 0 12px 0;
+    text-align: left;
+}
+
+.artigo-jornal .foto-projeto {
+    width: 100%;
+    border: 2px solid var(--black);
+    border-radius: 1.5px;
+    margin-bottom: 12px;
+    overflow: hidden;
+    background: var(--black);
+}
+
+.artigo-jornal .foto-projeto img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+    filter: grayscale(0.85);
+}
+
+.artigo-jornal .foto-projeto .legenda {
+    border: none;
+    border-top: 1.5px solid var(--black);
+}
+
+.artigo-jornal .rodape-card-jornal {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px dotted #777;
+    font-family: var(--mainFont);
+    font-size: 0.74rem;
+    font-weight: bold;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #555;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* ---------- RODAPÉ DE APRESENTAÇÃO ---------- */
+.rodape-apresentacao {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 18px;
+    border-top: 1.5px solid var(--black);
+}
+
+.btn-limpar {
+    background: transparent;
+    color: var(--black);
+    border: 1.5px solid var(--black);
+    padding: 8px 16px;
+    font-family: var(--mainFont);
+    font-size: 0.82rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.btn-limpar:hover {
+    background: var(--black);
+    color: var(--white);
+}
+
+/* ========== 6. FORMULÁRIOS E PÁGINA SOBRE ========== */
+.layout-submissao {
+    display: grid;
+    grid-template-columns: 1.6fr 1fr;
+    gap: 34px;
+    align-items: start;
+}
+
+.formulario-box {
+    border: 2px solid var(--black);
+    padding: 32px;
+    background-color: var(--paper-light);
+    box-shadow: 6px 6px 0 var(--black);
+}
+
+.formulario-box h2 {
+    font-family: var(--subFont);
+    font-style: italic;
+    font-weight: bold;
+    font-size: 2.2rem;
+    color: var(--red);
+    text-align: center;
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 12px;
+    margin-bottom: 22px;
+}
+
+.seletor-perfil {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.opcao-perfil {
+    position: relative;
+}
+
+.opcao-perfil input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.opcao-perfil label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 10px;
+    border: 2px solid var(--black);
+    background-color: var(--white);
+    cursor: pointer;
+    font-family: var(--mainFont);
+    font-weight: 900;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    transition: background-color 0.18s, color 0.18s, transform 0.15s;
+}
+
+.opcao-perfil label span {
+    display: block;
+    font-family: "Times New Roman", Times, serif;
+    font-weight: normal;
+    font-style: italic;
+    font-size: 0.85rem;
+    text-transform: none;
+    margin-top: 3px;
+}
+
+.opcao-perfil input[type="radio"]:checked + label {
+    background-color: var(--red);
+    color: var(--white);
+    box-shadow: 3px 3px 0 var(--black);
+    transform: translate(-1px, -1px);
+}
+
+.form-grid-duplo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-family: var(--mainFont);
+    font-weight: bold;
+    font-size: 0.9rem;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1.5px solid var(--black);
+    background-color: #fff;
+    color: var(--black);
+    font-family: "Times New Roman", Times, serif;
+    font-size: 1.08rem;
+}
+
+.contador-caracteres {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mainFont);
+    font-size: 0.78rem;
+    margin-top: 5px;
+    color: #555;
+}
+
+.contador-caracteres.valido {
+    color: #1f6b36;
+    font-weight: bold;
+}
+
+.contador-caracteres.invalido {
+    color: var(--red);
+    font-weight: bold;
+}
+
+.alerta-validacao {
+    display: none;
+    background-color: #fdecea;
+    border: 2px solid var(--red);
+    color: var(--red);
+    font-family: var(--mainFont);
+    font-size: 0.88rem;
+    font-weight: bold;
+    padding: 10px 14px;
+    margin-bottom: 14px;
+}
+
+.btn-enviar {
+    display: block;
+    width: 100%;
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--subFont);
+    font-style: italic;
+    font-weight: bold;
+    font-size: 1.55rem;
+    border: 2px solid var(--black);
+    padding: 14px;
+    cursor: pointer;
+    text-shadow: 2px 2px 0 var(--black);
+    box-shadow: 4px 4px 0 var(--black);
+    transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
+    margin-top: 12px;
+}
+
+.btn-enviar:hover {
+    background: var(--black);
+    box-shadow: 2px 2px 0 var(--black);
+    transform: translate(2px, 2px);
+}
+
+.coluna-diretrizes {
+    border: 2px solid var(--black);
+    background-color: var(--paper-light);
+    padding: 26px;
+}
+
+.coluna-diretrizes h3 {
+    font-family: var(--mainFont);
+    font-weight: 900;
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--black);
+    padding-bottom: 8px;
+    margin-bottom: 14px;
+}
+
+.coluna-diretrizes ul {
+    list-style: square;
+    padding-left: 20px;
+    font-size: 1.05rem;
+    line-height: 1.48;
+}
+
+.coluna-diretrizes li {
+    margin-bottom: 12px;
+}
+
+/* ---------- PÁGINA SOBRE O JORNAL ---------- */
+.colunas-sobre {
+    column-count: 3;
+    column-gap: 34px;
+    column-rule: 1.5px solid var(--black);
+    font-size: 1.12rem;
+    line-height: 1.46;
+    text-align: justify;
+}
+
+.colunas-sobre p {
+    margin-bottom: 1em;
+}
+
+.grafico-container {
+    border: 2px solid var(--black);
+    background-color: var(--paper-light);
+    padding: 16px;
+    margin: 16px 0;
+    break-inside: avoid;
+    text-align: center;
+}
+
+.grafico-barras {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    height: 160px;
+    border-bottom: 3px solid var(--black);
+    border-left: 2px solid var(--black);
+    padding: 10px 5px 0 5px;
+    margin: 14px 0 5px 0;
+    background-color: #fff;
+}
+
+.barra {
+    width: 18%;
+    background-color: var(--black);
+    color: var(--white);
+    font-family: var(--mainFont);
+    font-size: 0.85rem;
+    font-weight: bold;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 5px;
+}
+
+.barra.destaque {
+    background-color: var(--red);
+}
+
+.labels-grafico {
+    display: flex;
+    justify-content: space-around;
+    font-family: var(--mainFont);
+    font-weight: bold;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+/* ---------- MODAL ---------- */
+.modal-overlay {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: var(--white);
+    padding: 38px;
+    border: 3px solid var(--black);
+    box-shadow: 8px 8px 0 var(--red);
+    text-align: center;
+    max-width: 500px;
+}
+
+.modal-content h3 {
+    font-family: var(--subFont);
+    font-style: italic;
+    font-weight: bold;
+    font-size: 2.1rem;
+    margin-bottom: 12px;
+    color: var(--red);
+}
+
+.modal-btn {
+    background: var(--black);
+    color: var(--white);
+    padding: 12px 22px;
+    border: none;
+    font-family: var(--mainFont);
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 18px;
+    font-size: 1rem;
+}
+
+.modal-btn:hover {
+    background: var(--red);
+}
+
+/* ========== 7. EDITOR DA FOTO (página Enviar) ========== */
+.editor-foto {
+    margin-bottom: 18px;
+}
+
+.moldura-foto {
+    position: relative;
+    border: 2px solid var(--black);
+    background: var(--black);
+}
+
+.moldura-foto canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 2 / 1;
+    cursor: grab;
+    touch-action: none;
+    filter: grayscale(0.85); /* mesmo filtro preto e branco do mural */
+}
+
+.moldura-foto canvas:active {
+    cursor: grabbing;
+}
+
+.selo-exemplo {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--red);
+    color: var(--white);
+    font-family: var(--mainFont);
+    font-weight: 900;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    padding: 4px 10px;
+    pointer-events: none;
+}
+
+.controles-foto {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 10px;
+}
+
+.controles-foto input[type="file"] {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 6px;
+    border: 1.5px solid var(--black);
+    background: #fff;
+    font-size: 0.9rem;
+}
+
+.controle-zoom {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--mainFont);
+    font-weight: bold;
+    font-size: 0.85rem;
+}
+
+.controle-zoom input {
+    width: 140px;
+    accent-color: var(--red);
+}
+
+
+/* ========== 8. PÁGINAS INTERNAS ========== */
+.headline-simples {
+    grid-template-columns: 1fr;
+}
+
+.imagem-lateral {
+    margin-top: 24px;
+}
+
+.imagem-lateral .news-img {
+    height: 220px;
+    background-image: url("homen.jpeg");
+}
+
+.selo-sobre {
+    max-height: 150px;
+    background: #fff;
+    padding: 10px;
+    border: 2px solid var(--black);
+}
+
+.legenda-solta {
+    border: 1.5px solid var(--black);
+    margin-top: 8px;
+}
+
+.titulo-grafico {
+    font-family: var(--mainFont);
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Formulário: passos numerados, campos obrigatórios e erro */
+.passo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--mainFont);
+    font-weight: 900;
+    font-size: 1.05rem;
+    text-transform: uppercase;
+    border-bottom: 1.5px solid var(--black);
+    padding-bottom: 6px;
+    margin: 26px 0 16px;
+}
+
+.passo:first-of-type {
+    margin-top: 4px;
+}
+
+.passo span {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.85rem;
+}
+
+.passo em {
+    font-family: "Times New Roman", Times, serif;
+    font-weight: normal;
+    text-transform: none;
+}
+
+.obrig {
+    color: var(--red);
+    text-decoration: none;
+    font-weight: 900;
+}
+
+.nota-obrigatorio {
+    font-family: var(--mainFont);
+    font-size: 0.8rem;
+    color: #555;
+}
+
+.form-group .campo-erro {
+    border-color: var(--red);
+    box-shadow: 0 0 0 3px rgba(187, 48, 51, 0.25);
+}
+
+.intro .acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; text-transform: none; font-weight: bold; }
+.intro .acoes a { color: var(--black); text-decoration: underline; }
+.intro .acoes a:hover { color: var(--red); }
+
+.tag-categoria.coordenacao { background-color: var(--red); outline: 2px solid var(--black); outline-offset: -4px; }
+
+.abas-auth { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 22px; }
+.abas-auth button, .btn-categoria {
+    padding: 11px 16px; border: 2px solid var(--black); background-color: var(--white); color: var(--black);
+    font-family: var(--mainFont); font-weight: 900; font-size: 0.92rem; text-transform: uppercase; cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.abas-auth button.ativa, .abas-auth button:hover, .btn-categoria.ativa, .btn-categoria:hover { background-color: var(--black); color: var(--white); }
+
+.meta-envio { font-family: var(--subFont); font-style: italic; margin-bottom: 14px; }
+.dica { display: block; margin-top: 6px; font-family: var(--mainFont); font-size: 0.8rem; color: #555; }
+.form-group input[type="file"] { padding: 8px; background: #fff; }
+
+.grade-artigos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; margin-bottom: 20px; }
+.grade-artigos .celula-coluna { border: 2px solid var(--black); padding: 18px; background-color: var(--paper-light); }
+.vazio-msg { padding: 24px; text-align: center; font-style: italic; font-family: var(--subFont); font-size: 1.1rem; border: 1.5px dashed var(--black); margin-bottom: 20px; }
+
+.abas-categorias { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.busca-categoria { width: 100%; margin-bottom: 26px; padding: 12px; border: 1.5px solid var(--black); background: #fff; font-family: var(--mainFont); font-size: 1rem; }
+
+.cartao-conta { max-width: 640px; margin: 0 auto 10px; padding: 24px; background: var(--paper-light); border: 2px solid var(--black); box-shadow: 6px 6px 0 var(--black); display: grid; gap: 8px; justify-items: start; }
+.cartao-conta h2 { font-family: var(--subFont); font-style: italic; font-size: 1.8rem; }
+
+.metricas-coord { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 10px; }
+.card-metrica { text-align: center; padding: 16px; background: var(--paper-light); border: 2px solid var(--black); box-shadow: 4px 4px 0 var(--black); }
+.card-metrica strong { display: block; font-family: var(--subFont); font-size: 2.3rem; color: var(--red); }
+.card-metrica span { font-weight: bold; text-transform: uppercase; font-size: 0.82rem; }
+
+.acoes-card { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.btn-mini { padding: 7px 14px; border: 2px solid var(--black); background: var(--paper-light); color: var(--black); font-family: var(--mainFont); font-weight: bold; font-size: 0.8rem; text-transform: uppercase; cursor: pointer; }
+.btn-mini:hover, .btn-mini.ok { background: var(--black); color: var(--white); }
+.btn-mini.ok:hover { background: var(--red); border-color: var(--red); }
+.status { margin-top: 10px; font-weight: 900; text-transform: uppercase; font-size: 0.85rem; }
+.status.pendente { color: #8a6100; } .status.publicado { color: #1d6b2f; } .status.recusado { color: var(--red); }
+
+
+/* ========== 9. RESPONSIVO (tablet e celular) ========== */
+@media (max-width: 1150px) {
+    .headline,
+    .sub-headline .content,
+    .layout-submissao {
+        grid-template-columns: 1fr;
+    }
+
+    .sub-headline .head {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sub-headline .head .right {
+        border-left: none;
+        border-top: 1.5px solid var(--black);
+        padding: 10px 0 0 0;
+        width: 100%;
+    }
+
+    .sub-headline .content .right {
+        border-left: none;
+        border-top: 1.5px solid var(--black);
+        padding-left: 0;
+        padding-top: 14px;
+    }
+
+    .artigo-jornal.var-lateral .miolo-lateral-foto {
+        grid-template-columns: 1fr;
+    }
+
+    .colunas-sobre {
+        column-count: 2;
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        padding: 8px;
+        overflow-x: clip;
+    }
+
+    .folha-jornal {
+        width: 100%;
+        padding: 14px;
+    }
+
+    /* Topo (data e links da conta) com espaçamento adequado no celular */
+    .intro {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 10px;
+        margin-bottom: 18px;
+        font-size: 0.85rem;
+    }
+
+    .intro .acoes {
+        justify-content: center;
+        gap: 8px 16px;
+    }
+
+    /* Banner ajustado para não cortar no celular */
+    .header .title {
+        font-size: clamp(1.05rem, 4.6vw, 2.2rem);
+        text-shadow: 2px 2px 0 var(--black);
+        line-height: 1.1;
+    }
+
+    .header .title .word {
+        flex: 1 1 auto;
+        min-width: 0;
+        padding: 6px 8px;
+    }
+
+    .header .title .square {
+        flex: 0 0 clamp(56px, 16vw, 100px);
+        min-height: 54px;
+    }
+
+    .header .title .square::before {
+        width: 74%;
+    }
+
+    .header .title .square img {
+        width: 62%;
+        padding: 2px;
+    }
+
+    .subtitulo-jornal {
+        font-size: clamp(0.78rem, 3vw, 0.98rem);
+        letter-spacing: 0.04em;
+        padding: 12px 4px 4px 4px;
+    }
+
+    /* Menu vertical confortável para toque */
+    nav {
+        flex-direction: column;
+        margin: 12px 0 22px 0;
+    }
+
+    nav a {
+        border-left: none;
+        border-top: 1.5px solid var(--black);
+        text-align: center;
+        padding: 12px 16px;
+        font-size: 0.95rem;
+    }
+
+    nav a:first-child {
+        border-top: none;
+    }
+
+    /* Tipografia e manchetes sem estourar a tela */
+    .headers {
+        font-size: clamp(1.55rem, 6.5vw, 2.2rem);
+        overflow-wrap: break-word;
+    }
+
+    .sub-header {
+        font-size: clamp(1rem, 3.8vw, 1.25rem);
+        margin: 10px 0 16px 0;
+    }
+
+    .headline .content ul,
+    .form-grid-duplo,
+    .seletor-perfil,
+    .mosaico,
+    .grade-artigos,
+    .metricas-coord,
+    #comunicados {
+        grid-template-columns: 1fr;
+    }
+
+    .headline .content ul {
+        grid-gap: 16px;
+        text-align: left;
+    }
+
+    .headline .content ul li:nth-child(2) {
+        padding: 12px 0;
+        border-left: none;
+        border-right: none;
+        border-top: 1.5px solid var(--black);
+        border-bottom: 1.5px solid var(--black);
+    }
+
+    .headline .headline-media .news-img,
+    .sub-headline .content .center-media .news-img {
+        min-height: 220px;
+    }
+
+    .sub-headline .content {
+        text-align: left;
+        grid-gap: 18px;
+    }
+
+    .coluna-mosaico + .coluna-mosaico {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .artigo-jornal.var-subcolunas .texto-subcolunas,
+    .colunas-sobre {
+        column-count: 1;
+    }
+
+    .quadro-comunicados {
+        margin-bottom: 22px;
+        box-shadow: 4px 4px 0 var(--black);
+    }
+
+    #comunicados {
+        padding: 14px;
+    }
+
+    .acoes-edicao-extra {
+        flex-wrap: wrap;
+    }
+
+    .abas-categorias {
+        flex-direction: column;
+    }
+
+    .formulario-box {
+        padding: 18px 14px;
+        box-shadow: 4px 4px 0 var(--black);
+    }
+
+    .formulario-box h2 {
+        font-size: 1.6rem;
+    }
+
+    .coluna-diretrizes {
+        padding: 18px 16px;
+    }
+
+    .controles-foto {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .controle-zoom {
+        justify-content: space-between;
+    }
+
+    .controle-zoom input {
+        flex: 1;
+        width: auto;
+    }
+
+    .modal-content {
+        width: calc(100% - 24px);
+        padding: 24px 18px;
+    }
+}
+
+@media (max-width: 420px) {
+    .folha-jornal {
+        padding: 12px;
+    }
+
+    .header .title {
+        font-size: clamp(0.92rem, 4.3vw, 1.25rem);
+    }
+
+    .header .title .word {
+        padding: 6px 6px;
+    }
+
+    .header .title .square {
+        flex: 0 0 clamp(48px, 15vw, 64px);
+        min-height: 46px;
+    }
+}

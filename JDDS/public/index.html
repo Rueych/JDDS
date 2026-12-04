@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Tribuna do SENAI - Capa do Dia</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="JDDS.jpeg">
+</head>
+<body data-pagina="index" data-sub="INOVAÇÃO E TECNOLOGIA PARA O FUTURO DA INDÚSTRIA">
+
+    <div class="folha-jornal">
+        <div id="topo"></div>
+
+        <!-- COMUNICADOS DA COORDENAÇÃO: sempre no alto da capa -->
+        <section class="quadro-comunicados" id="quadroComunicados" aria-label="Comunicados da Coordenação" hidden>
+            <h2>Comunicados da Coordenação</h2>
+            <div id="comunicados"></div>
+        </section>
+
+        <!-- MANCHETE PRINCIPAL (60% / 40% - ESTILO DAILY BUGLE) -->
+        <div class="headline">
+            <div class="content">
+                <h1 class="headers">ÚLTIMA HORA: O PORTAL DEFINITIVO CHEGOU</h1>
+                <h6 class="sub-header">Instituição lança jornal digital para impulsionar as mentes mais brilhantes do campus</h6>
+
+                <ul>
+                    <li>
+                        <h5>Por Redação Central</h5>
+                        <span class="indent">A revolução</span> começou nas oficinas e laboratórios. O SENAI acaba de inaugurar sua mais nova plataforma de divulgação tecnológica: um jornal digital focado única e exclusivamente em expor o que há de melhor produzido dentro de suas portas.
+                    </li>
+                    <li>
+                        O objetivo desta iniciativa é claro: dar voz aos alunos e funcionários, transformar ideias de bancada em patentes reais e conectar nossos talentos diretamente com grandes empresas do mercado de trabalho.
+                    </li>
+                    <li>
+                        "Não queremos que projetos incríveis fiquem restritos às oficinas", declarou a diretoria. Pela aba de envio, qualquer aluno ou funcionário cadastrado pode submeter seu trabalho. Depois da análise da coordenação, ele entra na capa.
+                    </li>
+                </ul>
+            </div>
+
+            <div class="headline-media">
+                <div class="news-img" role="img" aria-label="Gráfico de crescimento"></div>
+                <div class="legenda">GRÁFICO 1: O aumento drástico de contratações e visibilidade industrial esperados após o lançamento da plataforma.</div>
+            </div>
+        </div>
+
+        <!-- LINHAS TRIPLAS (.lines) -->
+        <div class="lines"></div>
+
+        <!-- SUB-MANCHETE (22% / 54% / 1fr - ESTILO DAILY BUGLE) -->
+        <div class="sub-headline">
+            <div class="head">
+                <div class="left">
+                    <h5 class="sub-header">Inovação ou revolução industrial?</h5>
+                    <h1 class="headers">“A INDÚSTRIA 4.0 NÃO ESPERA”, DIZ PROFESSOR</h1>
+                </div>
+                <h6 class="right">O QUE HÁ DE NOVO NAS OFICINAS?</h6>
+            </div>
+
+            <div class="content">
+                <ul class="left">
+                    <li>
+                        Mecatrônica ataca novamente: robô reciclador desenvolvido por alunos do 3º semestre entra em fase de testes nas usinas locais.
+                    </li>
+                    <li>
+                        <span class="indent">Sensores</span> de visão computacional permitem identificar e separar lixo eletrônico, reduzindo em 40% o tempo de triagem nas bancadas.
+                    </li>
+                    <li>
+                        <span class="indent">Sustentabilidade</span> em foco: turma de Eletrotécnica integra painéis solares a sensores de umidade do solo nas estufas do campus.
+                    </li>
+                    <li>
+                        <span class="indent">Economia</span> comprovada de 30% no desperdício hídrico logo nas primeiras semanas de operação prática.
+                    </li>
+                </ul>
+
+                <div class="center-media">
+                    <div class="news-img" role="img" aria-label="Prof. Roberto Alves no laboratório"></div>
+                    <div class="legenda">Prof. Roberto Alves após vencer o prêmio nacional de Inovação em Software Industrial.</div>
+                </div>
+
+                <ul class="right">
+                    <li>
+                        Após vencer o prêmio nacional de Inovação em Software Industrial, o professor Roberto Alves deu uma declaração forte aos nossos repórteres.
+                    </li>
+                    <li>por redação tribuna</li>
+                    <li>
+                        <span class="indent">“Se nossos</span> alunos não aprenderem a programar as máquinas de hoje, serão substituídos por elas amanhã. É por isso que nossos laboratórios operam com rigor máximo e conectam teoria à prática.”
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="lines"></div>
+
+        <!-- MURAL: só projetos publicados, embaralhados em 2 colunas -->
+        <div id="secao-novos-projetos"></div>
+
+        <div class="rodape-apresentacao">
+            <button class="btn-limpar" id="btnLimpar">[Apresentação] Limpar Projetos Adicionados</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

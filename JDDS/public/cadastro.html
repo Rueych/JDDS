@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Tribuna do SENAI - Cadastro</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="JDDS.jpeg">
+</head>
+<body data-pagina="cadastro" data-sub="CADASTRO E ACESSO À REDAÇÃO">
+
+    <div class="folha-jornal">
+        <div id="topo"></div>
+
+        <div class="headline headline-simples">
+            <div class="content">
+                <h1 class="headers">CREDENCIAMENTO NA REDAÇÃO</h1>
+                <h6 class="sub-header">Crie sua conta de aluno, funcionário ou coordenação, ou entre na sua conta para enviar projetos</h6>
+            </div>
+        </div>
+
+        <div class="lines"></div>
+
+        <div class="layout-submissao">
+            <div class="formulario-box">
+                <div class="abas-auth">
+                    <button type="button" id="abaCadastro" class="ativa">Criar conta</button>
+                    <button type="button" id="abaLogin">Entrar</button>
+                </div>
+                <div class="alerta-validacao" id="alerta" role="alert"></div>
+
+                <form id="formCadastro" novalidate>
+                    <div class="form-group">
+                        <label>Você é:</label>
+                        <div class="seletor-perfil">
+                            <div class="opcao-perfil"><input type="radio" name="perfil" id="pAluno" value="aluno" checked><label for="pAluno">Aluno<span>Estudante</span></label></div>
+                            <div class="opcao-perfil"><input type="radio" name="perfil" id="pFunc" value="funcionario"><label for="pFunc">Funcionário<span>Colaborador</span></label></div>
+                            <div class="opcao-perfil"><input type="radio" name="perfil" id="pCoord" value="coordenacao"><label for="pCoord">Coordenação<span>Exige senha</span></label></div>
+                        </div>
+                    </div>
+                    <div class="form-group" id="campoCoord" style="display:none">
+                        <label for="senhaCoord">Senha da coordenação:</label>
+                        <input type="password" id="senhaCoord" name="senhaCoord" autocomplete="off">
+                    </div>
+                    <div class="form-group"><label for="nome">Nome completo:</label><input type="text" id="nome" name="nome" maxlength="80" required></div>
+                    <div class="form-grid-duplo">
+                        <div class="form-group"><label for="email">E-mail:</label><input type="email" id="email" name="email" required></div>
+                        <div class="form-group"><label for="vinculo" id="rotuloVinculo">Curso / Turma:</label><input type="text" id="vinculo" name="vinculo" maxlength="50"></div>
+                    </div>
+                    <div class="form-grid-duplo">
+                        <div class="form-group"><label for="senha">Senha (mín. 6 caracteres):</label><input type="password" id="senha" name="senha" minlength="6" required></div>
+                        <div class="form-group"><label for="confirmar">Confirmar senha:</label><input type="password" id="confirmar" name="confirmar" required></div>
+                    </div>
+                    <button type="submit" class="btn-enviar">CRIAR CONTA</button>
+                </form>
+
+                <form id="formLogin" style="display:none">
+                    <div class="form-group"><label for="loginEmail">E-mail cadastrado:</label><input type="email" id="loginEmail" name="email" required></div>
+                    <div class="form-group"><label for="loginSenha">Senha:</label><input type="password" id="loginSenha" name="senha" required></div>
+                    <button type="submit" class="btn-enviar">ENTRAR</button>
+                </form>
+            </div>
+
+            <aside>
+                <div class="coluna-diretrizes">
+                    <h3>COMO FUNCIONA</h3>
+                    <ul>
+                        <li><strong>Cadastro obrigatório:</strong> só quem tem conta pode enviar projetos.</li>
+                        <li><strong>Análise da coordenação:</strong> todo projeto é revisado antes de aparecer na Capa do Dia.</li>
+                        <li><strong>Acompanhe seus envios:</strong> o status de cada projeto fica em Minha Conta.</li>
+                    </ul>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

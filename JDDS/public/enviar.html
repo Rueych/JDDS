@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Tribuna do SENAI - Enviar Projeto</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="shortcut icon" href="favicon.ico">
+    <link rel="apple-touch-icon" href="JDDS.jpeg">
+</head>
+<body data-pagina="enviar" data-sub="REDAÇÃO CENTRAL: ENVIE SUA MATÉRIA PARA A COORDENAÇÃO">
+
+    <div class="folha-jornal">
+        <div id="topo"></div>
+
+        <div class="headline headline-simples">
+            <div class="content">
+                <h1 class="headers">ENVIE SEU PROJETO PARA A TRIBUNA</h1>
+                <h6 class="sub-header">Sua matéria será analisada pela coordenação antes de ir para a Capa do Dia</h6>
+            </div>
+        </div>
+
+        <div class="lines"></div>
+
+        <div class="layout-submissao">
+            <div class="formulario-box">
+                <h2>Enviar Projeto para Análise</h2>
+                <p class="meta-envio" id="enviandoComo"></p>
+                <div class="alerta-validacao" id="alerta" role="alert"></div>
+
+                <form id="formProjeto" novalidate>
+                    <p class="nota-obrigatorio"><abbr class="obrig" title="obrigatório">*</abbr> campos obrigatórios</p>
+
+                    <h3 class="passo"><span>1</span> Sobre o projeto</h3>
+                    <div class="form-group">
+                        <label>Categoria <abbr class="obrig" title="obrigatório">*</abbr></label>
+                        <div class="seletor-perfil">
+                            <div class="opcao-perfil"><input type="radio" name="categoria" id="cDs" value="desenvolvimento" checked><label for="cDs">Desenv. de Sistemas<span>Web, Mobile e APIs</span></label></div>
+                            <div class="opcao-perfil"><input type="radio" name="categoria" id="cMec" value="mecatronica"><label for="cMec">Mecatrônica<span>Robótica e Automação</span></label></div>
+                            <div class="opcao-perfil"><input type="radio" name="categoria" id="cTi" value="ti"><label for="cTi">TI<span>Redes, Cloud e Segurança</span></label></div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="titulo">Manchete / nome do projeto <abbr class="obrig" title="obrigatório">*</abbr></label>
+                        <input type="text" id="titulo" name="titulo" maxlength="65" data-nome="Manchete" placeholder="Ex: Braço Robótico Reciclador Autônomo">
+                        <div class="contador-caracteres" id="contadorTitulo"></div>
+                    </div>
+                    <div class="form-group">
+                        <label for="descricao">Descrição do projeto <abbr class="obrig" title="obrigatório">*</abbr></label>
+                        <textarea id="descricao" name="descricao" rows="6" maxlength="420" data-nome="Descrição" placeholder="Explique como funciona, quais problemas resolve e quais tecnologias foram utilizadas..."></textarea>
+                        <div class="contador-caracteres" id="contadorDescricao"></div>
+                    </div>
+
+                    <h3 class="passo"><span>2</span> Quem fez e quem autorizou</h3>
+                    <div class="form-grid-duplo">
+                        <div class="form-group">
+                            <label for="autores">Autores <abbr class="obrig" title="obrigatório">*</abbr></label>
+                            <input type="text" id="autores" name="autores" maxlength="60" data-nome="Autores">
+                            <div class="contador-caracteres" id="contadorAutores"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="subinfo">Curso / turma ou setor <abbr class="obrig" title="obrigatório">*</abbr></label>
+                            <input type="text" id="subinfo" name="subinfo" maxlength="50" data-nome="Curso / Setor" placeholder="Ex: Mecatrônica - 3º Semestre">
+                            <div class="contador-caracteres" id="contadorSub"></div>
+                        </div>
+                    </div>
+                    <div class="form-group" id="campoProfessor">
+                        <label for="professor">Professor que autorizou ou ajudou na publicação <abbr class="obrig" title="obrigatório">*</abbr></label>
+                        <input type="text" id="professor" name="professor" maxlength="60" list="listaProfessores" data-nome="Professor responsável" placeholder="Ex: Prof. Roberto Alves">
+                        <datalist id="listaProfessores"></datalist>
+                        <div class="contador-caracteres" id="contadorProfessor"></div>
+                    </div>
+
+                    <h3 class="passo"><span>3</span> Foto do projeto <em>(opcional)</em></h3>
+                    <div class="editor-foto">
+                        <div class="moldura-foto">
+                            <canvas id="fotoTela" width="800" height="400" tabindex="0" aria-label="Enquadramento da foto: arraste ou use as setas do teclado"></canvas>
+                            <span class="selo-exemplo" id="fotoSelo">EXEMPLO</span>
+                        </div>
+                        <div class="controles-foto">
+                            <input type="file" id="foto" accept="image/*" aria-label="Escolher foto do projeto">
+                            <label class="controle-zoom">Zoom <input type="range" id="fotoZoom" min="1" max="3" step="0.01" value="1"></label>
+                            <button type="button" class="btn-mini" id="fotoCentralizar">Centralizar</button>
+                            <button type="button" class="btn-mini" id="fotoRemover" hidden>Voltar ao exemplo</button>
+                        </div>
+                        <small class="dica" id="fotoDica"></small>
+                    </div>
+
+                    <button type="submit" class="btn-enviar">ENVIAR PARA ANÁLISE</button>
+                </form>
+            </div>
+
+            <aside>
+                <div class="coluna-diretrizes">
+                    <h3>NORMAS DA REDAÇÃO</h3>
+                    <ul>
+                        <li><strong>Cadastro:</strong> alunos e funcionários enviam suas matérias com a conta criada no credenciamento.</li>
+                        <li><strong>Professor responsável:</strong> o aluno precisa informar o professor que autorizou ou ajudou na publicação.</li>
+                        <li><strong>Análise:</strong> a coordenação decide se a matéria vai para a Capa do Dia.</li>
+                        <li><strong>Padrão Editorial:</strong> manchete entre <strong>15 e 65 caracteres</strong> e texto entre <strong>220 e 420</strong>, para manter as colunas uniformes.</li>
+                        <li><strong>Acabamento Gráfico:</strong> a foto aparece em preto e branco, no formato 2:1 mostrado no exemplo.</li>
+                    </ul>
+                </div>
+                <div class="imagem-lateral">
+                    <div class="news-img"></div>
+                    <div class="legenda">A produção de toda a comunidade SENAI ganha espaço na primeira página.</div>
+                </div>
+            </aside>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
